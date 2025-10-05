@@ -1,0 +1,39 @@
+@startuml
+' Интерфейс Renderer
+interface Renderer {
+    +renderShape(String shape) : String
+}
+
+' Реализации Renderer
+class VectorRenderer implements Renderer
+class RasterRenderer implements Renderer
+
+' Абстрактный класс Shape
+abstract class Shape {
+    -Renderer renderer
+    +Shape(Renderer renderer)
+    +draw() : String
+}
+
+' Конкретные фигуры
+class Circle extends Shape {
+    -double radius
+    +Circle(Renderer renderer, double radius)
+    +draw() : String
+}
+
+class Square extends Shape {
+    -double side
+    +Square(Renderer renderer, double side)
+    +draw() : String
+}
+
+' Связи
+Renderer <|.. VectorRenderer
+Renderer <|.. RasterRenderer
+
+Shape <|-- Circle
+Shape <|-- Square
+
+Shape o-- Renderer : uses
+@enduml
